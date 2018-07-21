@@ -28,7 +28,7 @@ Test your Docker installation:
 $ docker run hello-world
 ```
 
-Remove the hello-world image:
+Remove the `hello-world` image:
 ```
 $ docker image ls
 $ docker rm -f 2cb0d9787c4d
