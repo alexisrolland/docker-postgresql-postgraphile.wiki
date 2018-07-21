@@ -54,7 +54,7 @@ In order to connect to your `postgres` container and create the database, we nee
 $ sudo apt-get install postgresql-client-common
 $ sudo apt-get install postgresql-client
 ```
-The following commands allow you to connect to your `postgres` container:
+The following commands allow you to connect to your `postgres` container. When prompt for the password, type `1234` (see above):
 ```
 psql -h 0.0.0.0 -p 5432 -U postgres
 ```
@@ -69,16 +69,21 @@ CREATE DATABASE <your_database>;
 
 CREATE SCHEMA <your_schema>;
 CREATE TABLE <your_schema>.<table1> (
-    id serial primary key,
-    name text,
-    created_date date,
-    updated_date date);
+id serial primary key,
+name text,
+created_date date,
+updated_date date
+);
+COMMENT ON TABLE <your_schema>.<table1> IS 'Provide a description for your table 1.';
+
 CREATE TABLE <your_schema>.<table2> (
-    id serial primary key,
-    name text,
-    created_date date,
-    updated_date date,
-    table2_id integer not null references <your_schema>.<table2>(id));
+id serial primary key,
+name text,
+created_date date,
+updated_date date,
+table2_id integer not null references <your_schema>.<table2>(id)
+);
+COMMENT ON TABLE <your_schema>.<table2> IS 'Provide a description for your table 2.';
 ```
 
 # Run Postgraphile Docker image
