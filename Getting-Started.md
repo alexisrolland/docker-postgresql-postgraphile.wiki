@@ -64,8 +64,21 @@ psql -h 0.0.0.0 -p 5432 -U postgres
 * **-U**: user, default user is `postgres`
 The following SQL statements create the database and tables:
 ```
-CREATE DATABASE <your_db_name>;
+CREATE DATABASE <your_database>;
+\connect <your_database>;
 
+CREATE SCHEMA <your_schema>;
+CREATE TABLE <your_schema>.<table1> (
+    id serial primary key,
+    name text,
+    created_date date,
+    updated_date date);
+CREATE TABLE <your_schema>.<table2> (
+    id serial primary key,
+    name text,
+    created_date date,
+    updated_date date,
+    table2_id integer not null references <your_schema>.<table2>(id));
 ```
 
 # Run Postgraphile Docker image
