@@ -68,12 +68,14 @@ CREATE DATABASE <your_database>;
 \connect <your_database>;
 
 CREATE SCHEMA <your_schema>;
+
 CREATE TABLE <your_schema>.<table1> (
 id serial primary key,
 name text,
 created_date date,
 updated_date date
 );
+
 COMMENT ON TABLE <your_schema>.<table1> IS 'Provide a description for your table 1.';
 
 CREATE TABLE <your_schema>.<table2> (
@@ -83,6 +85,7 @@ created_date date,
 updated_date date,
 table2_id integer not null references <your_schema>.<table2>(id)
 );
+
 COMMENT ON TABLE <your_schema>.<table2> IS 'Provide a description for your table 2.';
 ```
 
