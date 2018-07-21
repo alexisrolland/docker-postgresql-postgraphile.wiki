@@ -1,5 +1,5 @@
 # Requirements
-Following tutorial has been developped and tested on a virtual machine running **Linux Ubuntu 18.04 LTS**
+Following tutorial has been developped and tested on a virtual machine running **Linux Ubuntu 18.04 LTS**.
 
 # Install Docker
 Open a terminal window and run the following commands to install Docker.
