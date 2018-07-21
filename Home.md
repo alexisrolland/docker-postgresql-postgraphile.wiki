@@ -52,7 +52,8 @@ $ docker run --name dq-psql -v /home/<user>/<project>/postgresql/data:/var/lib/p
 * **-d**: run the container as a deamon.
 * **postgres:alpine**: name of the Docker image we want to use.
 
-# Install psql client
+# Create PostgreSQL database
+In order to connect to our `postgres` container and create the database, we need to install the `psql` client:
 ```
 $ sudo apt-get install postgresql-client-common
 $ sudo apt-get install postgresql-client
