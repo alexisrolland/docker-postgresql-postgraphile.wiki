@@ -54,39 +54,59 @@ In order to connect to your `postgres` container and create the database, we nee
 $ sudo apt-get install postgresql-client-common
 $ sudo apt-get install postgresql-client
 ```
-The following commands allow you to connect to your `postgres` container. When prompt for the password, type `1234` (see above):
+The following commands allow you to connect to your `postgres` container. When prompted for the password, type `1234` (see above):
 ```
 psql -h 0.0.0.0 -p 5432 -U postgres
 ```
 **Parameters description:**
 * **-h**: host, defaulted to `0.0.0.0`
-* **-p**: port, port opened in the previous step
+* **-p**: port, port opened in the previous step `5432`
 * **-U**: user, default user is `postgres`
-The following SQL statements create the database and tables:
+Execute the following SQL statements create the database and tables:
 ```
 CREATE DATABASE <your_database>;
 \connect <your_database>;
 
 CREATE SCHEMA <your_schema>;
 
-CREATE TABLE <your_schema>.<table1> (
-id serial primary key,
-name text,
-created_date date,
-updated_date date
+CREATE TABLE <your_schema>.<parent_table> (
+    id SERIAL PRIMARY KEY,
+    name TEXT,
+    description TEXT,
+    created_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-COMMENT ON TABLE <your_schema>.<table1> IS 'Provide a description for your table 1.';
+COMMENT ON TABLE <your_schema>.<parent_table> IS 'Provide a description for your parent table.';
 
-CREATE TABLE <your_schema>.<table2> (
-id serial primary key,
-name text,
-created_date date,
-updated_date date,
-table2_id integer not null references <your_schema>.<table2>(id)
+CREATE TABLE <your_schema>.<child_table> (
+    id SERIAL PRIMARY KEY,
+    name TEXT,
+    description TEXT,
+    created_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    parent_table_id INTEGER NOT NULL REFERENCES <your_schema>.<parent_table>(id)
 );
 
-COMMENT ON TABLE <your_schema>.<table2> IS 'Provide a description for your table 2.';
+COMMENT ON TABLE <your_schema>.<child_table> IS 'Provide a description for your child table.';
+```
+Execute the following SQL statements populate the tables with some dummy data:
+```
+INSERT INTO <your_schema>.<parent_table> (name, description) VALUES
+('Parent name 1', 'Parent description 1'),
+('Parent name 2', 'Parent description 2'),
+('Parent name 3', 'Parent description 3');
+
+INSERT INTO <your_schema>.<child_table> (name, description, parent_table_id) VALUES
+('Child name 1', 'Child description 1', 1),
+('Child name 2', 'Child description 2', 2),
+('Child name 3', 'Child description 3', 3);
+```
+You can verify your data was correctly inserted with the following SQL statement:
+```
+SELECT *
+FROM <your_schema>.<parent_table> A
+INNER JOIN <your_schema>.<child_table> B ON A.id=B.parent_table_id;
 ```
 
 # Run Postgraphile Docker image
