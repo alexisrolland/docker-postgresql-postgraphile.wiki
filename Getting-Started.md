@@ -38,7 +38,7 @@ $ docker pull postgres:alpine
 ```
 Next we will run a Docker container using the `postgres:alpine` image. Note we want to preserve the database and data which we will create in the container so that we can stop and restart it without losing our work. To do so run the Docker image with the following parameters:
 ```
-$ docker run --name dq-psql -v /home/<user>/<project>/postgresql/data:/var/lib/postgresql/data -e POSTGRES_PASSWORD=1234 -p 5432:5432 -d postgres:alpine
+$ docker run --name <your_conainer_name> -v /home/<user>/<project>/postgresql/data:/var/lib/postgresql/data -e POSTGRES_PASSWORD=1234 -p 5432:5432 -d postgres:alpine
 ```
 **Parameters description:**
 * **--name**: name of the container.
@@ -48,7 +48,7 @@ $ docker run --name dq-psql -v /home/<user>/<project>/postgresql/data:/var/lib/p
 * **-d**: run the container as a deamon.
 * **postgres:alpine**: name of the Docker image we want to use.
 
-# Create the PostgreSQL database
+# Create PostgreSQL database
 In order to connect to your `postgres` container and create the database, we need to install the `psql` client:
 ```
 $ sudo apt-get install postgresql-client-common
@@ -62,6 +62,11 @@ psql -h 0.0.0.0 -p 5432 -U postgres
 * **-h**: host, defaulted to `0.0.0.0`
 * **-p**: port, port opened in the previous step
 * **-U**: user, default user is `postgres`
+The following SQL statements create the database and tables:
+```
+CREATE DATABASE <your_db_name>;
+
+```
 
 # Run Postgraphile Docker image
 Open a terminal window and run the following commands to download [Postgraphile docker image](https://hub.docker.com/r/graphile/postgraphile/)
