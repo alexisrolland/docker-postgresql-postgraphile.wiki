@@ -31,7 +31,7 @@ $ docker run hello-world
 Remove the `hello-world` image:
 ```
 $ docker image ls
-$ docker rm -f 2cb0d9787c4d
+$ docker rm -fv hello-world
 ```
 
 # Run PostreSQL Docker image
