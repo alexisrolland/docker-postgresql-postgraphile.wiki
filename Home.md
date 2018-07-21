@@ -4,36 +4,61 @@ Following tutorial has been developped and tested on a virtual machine running *
 # Install Docker
 Open a terminal window and run the following commands to install Docker.
 
+Add Docker to your Linux repository:
 ```
-# Add Docker to your Linux repository
 $ sudo apt-get update
 $ sudo apt-get install apt-transport-https ca-certificates curl software-properties-common
 $ curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
 $ sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
+```
 
-# Install Docker Community Edition
+Install Docker Community Edition:
+```
 $ sudo apt-get update
 $ sudo apt-get install docker-ce
+```
 
-# Add your user to the docker group to setup permissions
+Add your user to the docker group to setup permissions:
+```
 $ sudo usermod -a -G docker <username>
+```
 
-# Test your Docker installation
+Test your Docker installation:
+```
 $ docker run hello-world
+```
 
-# Remove the hello-world image
+Remove the hello-world image:
+```
 $ docker image ls
 $ docker rm -f 2cb0d9787c4d
 ```
 
-# Run PostreSQL Docker Image
-Open a terminal window and run the following commands to download a lightweight [PostgreSQL docker image](https://hub.docker.com/_/postgres/) based on [alpine](https://hub.docker.com/_/alpine/)
+# Run PostreSQL Docker image
+Open a terminal window and run the following commands to download a lightweight [PostgreSQL docker image](https://hub.docker.com/_/postgres/) based on [alpine](https://hub.docker.com/_/alpine/):
 ```
 $ docker pull postgres:alpine
-$ docker run postgres:alpine
 ```
 
-# Run Postgraphile Docker Image
+Next we will run a Docker container based on the `postgres:alpine` image. When doing so we want to make sure we keep the database and data which we will create in the container. In a terminal window run the Docker image with the following parameters:
+```
+$ docker run --name dq-psql -v /home/alexis/Documents/test/postgresql/data:/var/lib/postgresql/data -e POSTGRES_PASSWORD=1234 -p 5432:5432 -d postgres:alpine
+```
+**Parameters description:**
+* **--name**: name of the container.
+* **-v**: stands for volume, mapping between the folder on your host machine and the folder in your container `host_folder:container_folder`. All the files generated in the `container_folder` will be copied in the `host_folder` so that you can retrieve your data when stopping / restarting the container.
+* **-e**: password of the `postgres` database user.
+* **-p**: stands for port, mapping between the port of your host machine and the port of your container `host_port:container_port`.
+* **-d**: run the container as a deamon.
+* **postgres:alpine**: name of the Docker image to use to run the container.
+
+# Install psql client
+```
+$ sudo apt-get install postgresql-client-common
+$ sudo apt-get install postgresql-client
+```
+
+# Run Postgraphile Docker image
 Open a terminal window and run the following commands to download [Postgraphile docker image](https://hub.docker.com/r/graphile/postgraphile/)
 ```
 $ docker pull graphile/postgraphile
