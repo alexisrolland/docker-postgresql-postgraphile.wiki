@@ -14,7 +14,6 @@ $ sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ub
 # Install Docker Community Edition
 $ sudo apt-get update
 $ sudo apt-get install docker-ce
-```
 
 # Add your user to the docker group to setup permissions
 $ sudo usermod -a -G docker <username>
