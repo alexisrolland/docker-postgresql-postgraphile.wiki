@@ -40,17 +40,17 @@ Open a terminal window and run the following commands to download a lightweight 
 $ docker pull postgres:alpine
 ```
 
-Next we will run a Docker container based on the `postgres:alpine` image. When doing so we want to make sure we keep the database and data which we will create in the container. In a terminal window run the Docker image with the following parameters:
+Next we will run a Docker container using the `postgres:alpine` image. Note we want to preserve the database and data which we will create in the container so that we can stop and restart it without losing our work. To do so run the Docker image with the following parameters:
 ```
-$ docker run --name dq-psql -v /home/alexis/Documents/test/postgresql/data:/var/lib/postgresql/data -e POSTGRES_PASSWORD=1234 -p 5432:5432 -d postgres:alpine
+$ docker run --name dq-psql -v /home/<user>/<project>/postgresql/data:/var/lib/postgresql/data -e POSTGRES_PASSWORD=1234 -p 5432:5432 -d postgres:alpine
 ```
 **Parameters description:**
 * **--name**: name of the container.
-* **-v**: stands for volume, mapping between the folder on your host machine and the folder in your container `host_folder:container_folder`. All the files generated in the `container_folder` will be copied in the `host_folder` so that you can retrieve your data when stopping / restarting the container.
+* **-v**: stands for volume, mapping between the project folder on your host machine and the postgreSQL folder in your container `host_folder:container_folder`. All the files generated in the `container_folder` will be copied in the `host_folder` so that you can retrieve your data when restarting the container.
 * **-e**: password of the `postgres` database user.
 * **-p**: stands for port, mapping between the port of your host machine and the port of your container `host_port:container_port`.
 * **-d**: run the container as a deamon.
-* **postgres:alpine**: name of the Docker image to use to run the container.
+* **postgres:alpine**: name of the Docker image we want to use.
 
 # Install psql client
 ```
