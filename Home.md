@@ -27,13 +27,6 @@ $ docker rm -f 2cb0d9787c4d
 ```
 
 # Run PostreSQL Docker Image
-Open a terminal window and run the following command to download a lightweight [PostgreSQL docker image based](https://hub.docker.com/_/postgres/) on [alpine](https://hub.docker.com/_/alpine/)
-```
-$ docker pull postgres:alpine
-$ docker run postgres:alpine
-```
-
-# Run PostreSQL Docker Image
 Open a terminal window and run the following command to download a lightweight [PostgreSQL docker image](https://hub.docker.com/_/postgres/) based on [alpine](https://hub.docker.com/_/alpine/)
 ```
 $ docker pull postgres:alpine
