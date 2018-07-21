@@ -2,9 +2,7 @@
 Following tutorial has been developped and tested on a virtual machine running **Linux Ubuntu 18.04 LTS**.
 
 # Install Docker
-Open a terminal window and run the following commands to install Docker.
-
-Add Docker to your Linux repository:
+In order to install Docker, open a terminal window and run the following commands. First we need to add Docker repository to your Linux repository:
 ```
 $ sudo apt-get update
 $ sudo apt-get install apt-transport-https ca-certificates curl software-properties-common
