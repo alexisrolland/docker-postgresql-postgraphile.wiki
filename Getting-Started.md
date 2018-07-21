@@ -1,8 +1,8 @@
 # Introduction
 Following tutorial has been developed and tested on a virtual machine running **Linux Ubuntu 18.04 LTS**. By the end of this tutorial, you will have:
 * Docker Community Edition installed on your Linux machine
-* a Docker container running your **PostgreSQL database**
-* a Docker container running **Postgraphile** and exposing a **GraphQL API** to query on your database
+* a Docker container running a **PostgreSQL database**
+* a Docker container running **Postgraphile** and exposing a **GraphQL API** on top of the database
 
 # Install Docker
 First we need to add Docker repository to your Linux repository. Execute the following commands in a terminal window:
