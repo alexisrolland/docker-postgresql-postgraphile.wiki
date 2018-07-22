@@ -6,7 +6,7 @@ A the end of this tutorial, you will have a GraphQL API exposing data from a Pos
 
 # Install Docker
 Add the Docker repository to your Linux repository. Execute the following commands in a terminal window.
-```shell
+```
 $ sudo apt-get update
 $ sudo apt-get install apt-transport-https ca-certificates curl software-properties-common
 $ curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
@@ -88,7 +88,7 @@ psql -h 0.0.0.0 -p 5432 -U postgres
 </table>
 
 Execute the following SQL statements to create the database and tables:
-```
+```sql
 CREATE DATABASE your_database;
 \connect your_database;
 
