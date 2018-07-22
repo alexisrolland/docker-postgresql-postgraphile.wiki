@@ -168,16 +168,16 @@ $ docker run --name pgql -p 5000:5000 graphile/postgraphile --connection postgre
 <tr><td><b>--name</b></td><td>Name of the container. Value is <b>pgql</b> in the example above but you can pick a name of your choice.</td></tr>
 <tr><td><b>-p</td><td>Port, mapping between the port of your host machine and the port of your container, in format <b>host_port:container_port</b>. In the command above the ports are both set to 5000.</td></tr>
 <tr><td><b>graphile/postgraphile</td><td>Name of the Docker image to use to run the container.</td></tr>
-<tr><td><b>--connection</td><td>Connection string to the PostgreSQL container and database, in format <b>postgres://db_user:password@host:port/your_database --schema your_schema</b>.
+<tr><td><b>--connection</td><td>Connection string to the PostgreSQL container and database, in format <b>postgres://db_user:password@host:port/your_database</b>.
 <br><br>In the command above the values are set as below:
 <ul>
 <li><b>db_user</b>: PostgreSQL superuser is <b>postgres</b>.</li>
 <li><b>password</b>: the password your defined for this user when running the postgres container.</li>
 <li><b>host</b>: IP address of your local machine where the postgres container is running. You can find it by typing <b>ifconfig</b> in a terminal window.</li>
 <li><b>port</b>: Port opened on the postgres container. The port opened in the previous step is 5432 which is the default port for PostgreSQL.</li>
-<li><b>your_database</b>: Name of the PostgreSQL database you have created.</li>
-<li><b>your_schema</b>: Name of the schema you have created in your database.</li>
+<li><b>your_database</b>: Name of the PostgreSQL database.</li>
 </ul></td></tr>
+<tr><td><b>--schema</b></td><td>Name of the schema in the PostgeSQL database.</td></tr>
 <tr><td><b>--watch</b></td><td>The watch flag automatically detects changes done to the database and reload the GraphiQL interface accordingly.</td></tr>
 </table>
 
