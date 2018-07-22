@@ -150,8 +150,25 @@ It should output the following data set.
 Exit `psql` by typing the command `\q`.
 
 # Run Postgraphile Docker image
-Open a terminal window and run the following commands to download [Postgraphile docker image](https://hub.docker.com/r/graphile/postgraphile/)
+The following command downloads a [Postgraphile docker image](https://hub.docker.com/r/graphile/postgraphile/).
 ```
 $ docker pull graphile/postgraphile
+```
+
+Run a Docker container using the `graphile/postgraphile` image. In order to connect the Postgraphile container to the Postgres container, the image must be run with the following parameters:
+```
+$ docker run --name <container_name> -p 5000:5000 graphile/postgraphile --connection postgres://postgres:<password>@<machine_ip>:5432/<your_database> --schema <your_schema> --watch
+```
+
+**Parameters description:**
+<table>
+<tr><th>Parameter</th><th>Description</th></tr>
+<tr><td><b>--name</b></td><td>Name of the container, replace <b>container_name</b> by the name of your choice.</td></tr>
+<tr><td><b>-p</td><td>Port, mapping between the port of your host machine and the port of your container in format <b>host_port:container_port</b>.</td></tr>
+<tr><td><b>graphile/postgraphile</td><td>Name of the Docker image to use to run the container.</td></tr>
+<tr><td><b>--connection</td><td>Connection string to the PostgreSQL container and database, in format <b>postgres://db_user:password@machine_ip:container_port/your_database --schema your_schema</b>.</td></tr>
+</table>
+
+```
 $ docker run graphile/postgraphile
 ```
