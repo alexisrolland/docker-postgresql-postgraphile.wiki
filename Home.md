@@ -5,3 +5,4 @@
   * [Install psql client](https://github.com/alexisrolland/docker-postgresql-postgraphile/wiki/Docker-PostgreSQL-Postgraphile-Tutorial#install-psql-client)
   * [Create database and tables](https://github.com/alexisrolland/docker-postgresql-postgraphile/wiki/Docker-PostgreSQL-Postgraphile-Tutorial#create-database-and-tables)
   * [Insert data](https://github.com/alexisrolland/docker-postgresql-postgraphile/wiki/Docker-PostgreSQL-Postgraphile-Tutorial#insert-data)
+* [Run Postgraphile Docker image](https://github.com/alexisrolland/docker-postgresql-postgraphile/wiki/Docker-PostgreSQL-Postgraphile-Tutorial#run-postgraphile-docker-image)
