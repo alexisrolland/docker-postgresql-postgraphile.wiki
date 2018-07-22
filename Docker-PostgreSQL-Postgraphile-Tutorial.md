@@ -155,7 +155,7 @@ The following command downloads a [Postgraphile docker image](https://hub.docker
 $ docker pull graphile/postgraphile
 ```
 
-Run a Docker container using the `graphile/postgraphile` image. In order to connect the Postgraphile container to the Postgres container, the image must be run with the following parameters:
+In order to connect the Postgraphile container to the Postgres container, the `graphile/postgraphile` image must be run with the following parameters:
 ```
 $ docker run --name <container_name> -p 5000:5000 graphile/postgraphile --connection postgres://postgres:<password>@<machine_ip>:5432/<your_database> --schema <your_schema> --watch
 ```
