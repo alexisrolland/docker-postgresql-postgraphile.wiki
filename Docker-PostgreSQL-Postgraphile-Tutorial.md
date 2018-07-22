@@ -46,30 +46,36 @@ $ docker run --name <container_name> -v /home/<user>/<project>/postgresql/data:/
 
 **Parameters description:**
 <table>
-<tr><th>Name</th><th>Description</th></tr>
+<tr><th>Parameter</th><th>Description</th></tr>
 <tr><td><b>--name</b></td><td>Name of the container, replace <b><container_name></b> by the name of your choice.</td></tr>
 <tr><td><b>-v</td><td>Volume, mapping between the project folder on your host machine and the postgreSQL folder in your container in format <b>host_folder:container_folder</b>. All the files generated in the <b>container_folder</b> will be copied in the <b>host_folder</b> so that you can preserve and retrieve your data when stopping/restarting the container.</td></tr>
 <tr><td><b>-e</td><td>password of the <b>postgres</b> database user, replace <b><password></b> by a password of your choice.</td></tr>
 <tr><td><b>-p</td><td>Port, mapping between the port of your host machine and the port of your container in format <b>host_port:container_port</b>.</td></tr>
 <tr><td><b>-d</td><td>Run the container as a deamon.</td></tr>
-<tr><td>postgres:alpine</td><td>Name of the Docker image to use to run the container.</td></tr>
+<tr><td><b>postgres:alpine</b></td><td>Name of the Docker image to use to run the container.</td></tr>
 </table>
 
 # Create PostgreSQL database
-In order to connect to your `postgres` container and create the database, we need to install the `psql` client:
+Install the `psql` client to connect to the `postgres` container.
 ```
 $ sudo apt-get install postgresql-client-common
 $ sudo apt-get install postgresql-client
 ```
-The following commands allow you to connect to your `postgres` container. When prompted for the password, type `1234` (see above):
+
+The following command connects to the `postgres` container. When prompted for the password, type the value you used for the **-e** parameter when running the container.
 ```
 psql -h 0.0.0.0 -p 5432 -U postgres
 ```
+
 **Parameters description:**
-* **-h**: host, defaulted to `0.0.0.0`
-* **-p**: port, port opened in the previous step `5432`
-* **-U**: user, default user is `postgres`
-Execute the following SQL statements create the database and tables:
+<table>
+<tr><th>Parameter</th><th>Description</th></tr>
+<tr><td><b>-h</b></td><td>Host, defaulted to <b>0.0.0.0</b>.</td></tr>
+<tr><td><b>-p</td><td>Port, the port opened in the previous step is <b>5432</b> which is the default port for PostgreSQL.</td></tr>
+<tr><td><b>-U</td><td>User, default user is <b>postgres</b>.</td></tr>
+</table>
+
+Execute the following SQL statements to create the database and tables:
 ```
 CREATE DATABASE <your_database>;
 \connect <your_database>;
@@ -97,7 +103,8 @@ CREATE TABLE <your_schema>.<child_table> (
 
 COMMENT ON TABLE <your_schema>.<child_table> IS 'Provide a description for your child table.';
 ```
-Execute the following SQL statements populate the tables with some dummy data:
+
+Execute the following SQL statements to populate the tables with some dummy data.
 ```
 INSERT INTO <your_schema>.<parent_table> (name, description) VALUES
 ('Parent name 1', 'Parent description 1'),
@@ -109,12 +116,15 @@ INSERT INTO <your_schema>.<child_table> (name, description, parent_table_id) VAL
 ('Child name 2', 'Child description 2', 2),
 ('Child name 3', 'Child description 3', 3);
 ```
-You can verify your data was correctly inserted with the following SQL statement:
+
+Verify data was correctly inserted with the following SQL statement.
 ```
 SELECT *
 FROM <your_schema>.<parent_table> A
 INNER JOIN <your_schema>.<child_table> B ON A.id=B.parent_table_id;
 ```
+
+Exit `psql` by typing the command `\q`.
 
 # Run Postgraphile Docker image
 Open a terminal window and run the following commands to download [Postgraphile docker image](https://hub.docker.com/r/graphile/postgraphile/)
