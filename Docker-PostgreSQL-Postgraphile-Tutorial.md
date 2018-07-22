@@ -2,6 +2,8 @@ The objective of this tutorial is to describe step by step how to create a Graph
 
 A the end of this tutorial, you will have a GraphQL API exposing data from a PostgreSQL database, both running locally on your machine in separate Docker containers.
 
+![Architecture](https://github.com/alexisrolland/docker-postgresql-postgraphile/blob/master/doc/architecture.png)
+
 # Install Docker
 Add the Docker repository to your Linux repository. Execute the following commands in a terminal window.
 ```
