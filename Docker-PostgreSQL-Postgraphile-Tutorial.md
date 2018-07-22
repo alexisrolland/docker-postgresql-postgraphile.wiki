@@ -39,7 +39,7 @@ The following command downloads a [PostgreSQL docker image](https://hub.docker.c
 $ docker pull postgres:alpine
 ```
 
-Run a Docker container using the `postgres:alpine` image. We want to preserve the database and data created in the container when it is stopped. To do so the Docker image must be run with the following parameters:
+Run a Docker container using the `postgres:alpine` image. In order to preserve the database and data created in the container the image must be run with the following parameters:
 ```
 $ docker run --name <container_name> -v /home/<user>/<project>/postgresql/data:/var/lib/postgresql/data -e POSTGRES_PASSWORD=<password> -p 5432:5432 -d postgres:alpine
 ```
