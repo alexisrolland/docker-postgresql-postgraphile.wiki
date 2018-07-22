@@ -182,3 +182,29 @@ $ docker run --name <container_name> -p 5000:5000 graphile/postgraphile --connec
 </table>
 
 # Test GraphQL API
+Navigate to [http://0.0.0.0:5000/graphiql](http://0.0.0.0:5000/graphiql) to visualize the API **GraphiQL** documentation. From there you can execute queries and mutations such as the examples below.
+
+## Query
+```
+query {
+    parent_table {
+        id
+        name
+        description
+        xxx {
+            xxxx {
+                id
+                name
+                description
+            }
+        }
+    }
+}
+```
+
+## Mutation
+```
+mutation {
+    
+}
+```
