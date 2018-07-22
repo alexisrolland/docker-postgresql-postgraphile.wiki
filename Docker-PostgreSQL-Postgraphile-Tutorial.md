@@ -24,7 +24,7 @@ Add your user to the `docker` group to setup permissions. **Make sure to restart
 $ sudo usermod -a -G docker <username>
 ```
 
-Test your Docker installation.
+Test your Docker installation. Executing the following command will automatically download the `hello-world` Docker image if it does not exist and run it.
 ```
 $ docker run hello-world
 ```
