@@ -172,7 +172,7 @@ $ docker run --name pgql -p 5000:5000 -d graphile/postgraphile --connection post
 <br><br>In the command above the values are set as below:
 <ul>
 <li><b>db_user</b>: PostgreSQL superuser is <b>postgres</b>.</li>
-<li><b>password</b>: the password your defined for this user when running the postgres container.</li>
+<li><b>password</b>: The value you used for the <b>POSTGRES_PASSWORD</b> parameter when running the postgres container.</li>
 <li><b>host</b>: IP address of your local machine where the postgres container is running. You can find it by typing <b>ifconfig</b> in a terminal window.</li>
 <li><b>port</b>: Port opened on the postgres container. The port opened in the previous step is 5432 which is the default port for PostgreSQL.</li>
 <li><b>your_database</b>: Name of the PostgreSQL database.</li>
