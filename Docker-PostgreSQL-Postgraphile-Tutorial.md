@@ -203,7 +203,7 @@ query {
   }
 }
 ```
-
+![Query](https://github.com/alexisrolland/docker-postgresql-postgraphile/blob/master/doc/query.png)
 
 ## Mutation
 ```
@@ -224,3 +224,4 @@ mutation {
   }
 }
 ```
+![Mutation](https://github.com/alexisrolland/docker-postgresql-postgraphile/blob/master/doc/mutation.png)
