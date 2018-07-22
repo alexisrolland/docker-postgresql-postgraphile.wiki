@@ -58,13 +58,21 @@ $ docker run --name <container_name> -v /home/<user>/<project>/postgresql/data:/
 </table>
 
 # Create PostgreSQL database
-Install the `psql` client to connect to the `postgres` container.
+The database will contain two tables:
+* `parent_table`: list of parent records
+* `child_table`: list of child records
+
+There is a relationship between `parent_table` and `child_table` as one parent record can have one or several children records. It is a "one-to-many" relationship (one parent, many children). The `parent_table_id` column in the `child_table` will be used as a foreign key of the `parent_table`.
+
+![Data Model](https://github.com/alexisrolland/docker-postgresql-postgraphile/blob/master/doc/data_model.png)
+
+But first, install the `psql` client to connect to the `postgres` container.
 ```
 $ sudo apt-get install postgresql-client-common
 $ sudo apt-get install postgresql-client
 ```
 
-The following command connects to the `postgres` container. When prompted for the password, type the value you used for the **-e** parameter when running the container.
+The following command opens a connection to the `postgres` container. When prompted for the password, type the value you used for the **-e** parameter when running the container.
 ```
 psql -h 0.0.0.0 -p 5432 -U postgres
 ```
@@ -76,14 +84,6 @@ psql -h 0.0.0.0 -p 5432 -U postgres
 <tr><td><b>-p</td><td>Port, the port opened in the previous step is <b>5432</b> which is the default port for PostgreSQL.</td></tr>
 <tr><td><b>-U</td><td>User, default user is <b>postgres</b>.</td></tr>
 </table>
-
-The database will contain two tables:
-* `parent_table`: list of parent records
-* `child_table`: list of child records
-
-There is a relationship between `parent_table` and `child_table` as one parent record can have one or several children records. It is a "one-to-many" relationship (one parent, many children). The `parent_table_id` column in the `child_table` will be used as a foreign key of the `parent_table`.
-
-![Data Model](https://github.com/alexisrolland/docker-postgresql-postgraphile/blob/master/doc/data_model.png)
 
 Execute the following SQL statements to create the database and tables:
 ```
