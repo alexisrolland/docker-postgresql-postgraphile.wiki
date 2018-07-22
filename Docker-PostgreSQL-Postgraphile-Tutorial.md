@@ -66,12 +66,14 @@ There is a relationship between `parent_table` and `child_table` as one parent r
 
 ![Data Model](https://github.com/alexisrolland/docker-postgresql-postgraphile/blob/master/doc/data_model.png)
 
-But first, install the `psql` client to connect to the `postgres` container.
+## Install psql client
+Install the `psql` client to connect to the `postgres` container.
 ```
 $ sudo apt-get install postgresql-client-common
 $ sudo apt-get install postgresql-client
 ```
 
+## Create database and tables
 The following command opens a connection to the `postgres` container. When prompted for the password, type the value you used for the **-e** parameter when running the container.
 ```
 psql -h 0.0.0.0 -p 5432 -U postgres
@@ -114,6 +116,7 @@ CREATE TABLE <your_schema>.<child_table> (
 COMMENT ON TABLE <your_schema>.<child_table> IS 'Provide a description for your child table.';
 ```
 
+## Insert data
 Execute the following SQL statements to populate the tables with some dummy data.
 ```
 INSERT INTO <your_schema>.<parent_table> (name, description) VALUES
