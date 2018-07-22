@@ -69,7 +69,6 @@ There is a relationship between `parent_table` and `child_table` as one parent r
 ## Install psql client
 Install the `psql` client to connect to the `postgres` container. This will allow to execute SQL statements on the database.
 ```
-$ sudo apt-get install postgresql-client-common
 $ sudo apt-get install postgresql-client
 ```
 
