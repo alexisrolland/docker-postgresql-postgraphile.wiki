@@ -166,7 +166,8 @@ $ docker run --name <container_name> -p 5000:5000 graphile/postgraphile --connec
 <tr><td><b>--name</b></td><td>Name of the container, replace <b>container_name</b> by the name of your choice.</td></tr>
 <tr><td><b>-p</td><td>Port, mapping between the port of your host machine and the port of your container in format <b>host_port:container_port</b>. In the command above the ports are both set to 5000.</td></tr>
 <tr><td><b>graphile/postgraphile</td><td>Name of the Docker image to use to run the container.</td></tr>
-<tr><td><b>--connection</td><td>Connection string to the PostgreSQL container and database, in format <b>postgres://db_user:password@ip:container_port/your_database --schema your_schema</b>. In the command above the values are set as below:
+<tr><td><b>--connection</td><td>Connection string to the PostgreSQL container and database, in format <b>postgres://db_user:password@ip:container_port/your_database --schema your_schema</b>.
+<br><br>In the command above the values are set as below:
 <br>- <b>db_user</b>: default user is <b>postgres</b>.
 <br>- <b>password</b>: the password your defined for this user when running the postgres container
 <br>- <b>ip</b>: IP address of your local machine. You can find it by typing <b>ifconfig</b> in a terminal window.
