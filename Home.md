@@ -1,1 +1,7 @@
-Welcome to the docker-postgresql-postgraphile wiki!
+* [Introduction](https://github.com/alexisrolland/docker-postgresql-postgraphile/wiki/Docker-PostgreSQL-Postgraphile-Tutorial)
+* [Install Docker](https://github.com/alexisrolland/docker-postgresql-postgraphile/wiki/Docker-PostgreSQL-Postgraphile-Tutorial#install-docker)
+* [Run PostreSQL Docker image](https://github.com/alexisrolland/docker-postgresql-postgraphile/wiki/Docker-PostgreSQL-Postgraphile-Tutorial#run-postresql-docker-image)
+* [Create PostgreSQL database](https://github.com/alexisrolland/docker-postgresql-postgraphile/wiki/Docker-PostgreSQL-Postgraphile-Tutorial#create-postgresql-database)
+  * [Install psql client](https://github.com/alexisrolland/docker-postgresql-postgraphile/wiki/Docker-PostgreSQL-Postgraphile-Tutorial#install-psql-client)
+  * [Create database and tables](https://github.com/alexisrolland/docker-postgresql-postgraphile/wiki/Docker-PostgreSQL-Postgraphile-Tutorial#create-database-and-tables)
+  * [Insert data](https://github.com/alexisrolland/docker-postgresql-postgraphile/wiki/Docker-PostgreSQL-Postgraphile-Tutorial#insert-data)
