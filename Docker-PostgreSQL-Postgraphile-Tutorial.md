@@ -187,24 +187,40 @@ Navigate to [http://0.0.0.0:5000/graphiql](http://0.0.0.0:5000/graphiql) to visu
 ## Query
 ```
 query {
-    parent_table {
-        id
-        name
-        description
-        xxx {
-            xxxx {
-                id
-                name
-                description
-            }
+  allParentTables {
+    nodes {
+      id
+      name
+      description
+      childTablesByParentTableId {
+        nodes {
+          id
+          name
+          description
         }
+      }
     }
+  }
 }
 ```
+
 
 ## Mutation
 ```
 mutation {
-    
+  createParentTable(
+    input: {
+      parentTable: {
+        name: "Parent name 4"
+        description: "Parent description 4"
+      }
+    }
+  ) {
+    parentTable {
+      id
+      name
+      description
+    }
+  }
 }
 ```
