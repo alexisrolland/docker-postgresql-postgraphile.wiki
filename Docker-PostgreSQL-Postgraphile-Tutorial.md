@@ -158,7 +158,7 @@ $ docker pull graphile/postgraphile
 
 In order to connect the Postgraphile container to the Postgres container, the `graphile/postgraphile` image must be run with the following parameters:
 ```
-$ docker run --name pgql -p 5000:5000 graphile/postgraphile --connection postgres://postgres:1234@host:5432/your_database --schema your_schema --watch
+$ docker run --name pgql -p 5000:5000 -d graphile/postgraphile --connection postgres://postgres:1234@host:5432/your_database --schema your_schema --watch
 ```
 
 **Parameters description:**
@@ -166,6 +166,7 @@ $ docker run --name pgql -p 5000:5000 graphile/postgraphile --connection postgre
 <tr><th>Parameter</th><th>Description</th></tr>
 <tr><td><b>--name</b></td><td>Name of the container. Value is <b>pgql</b> in the example above but you can pick a name of your choice.</td></tr>
 <tr><td><b>-p</td><td>Port, mapping between the port of your host machine and the port of your container, in format <b>host_port:container_port</b>. In the command above the ports are both set to 5000.</td></tr>
+<tr><td><b>-d</b></td><td>Run the container as a deamon.</td></tr>
 <tr><td><b>graphile/postgraphile</td><td>Name of the Docker image to use to run the container.</td></tr>
 <tr><td><b>--connection</td><td>Connection string to the PostgreSQL container and database, in format <b>postgres://db_user:password@host:port/your_database</b>.
 <br><br>In the command above the values are set as below:
@@ -181,7 +182,7 @@ $ docker run --name pgql -p 5000:5000 graphile/postgraphile --connection postgre
 </table>
 
 # Test GraphQL API
-Navigate to [http://0.0.0.0:5000/graphiql](http://0.0.0.0:5000/graphiql) to visualize the API **GraphiQL** documentation. From there you can execute queries and mutations such as the examples below.
+Navigate to [http://0.0.0.0:5000/graphiql](http://0.0.0.0:5000/graphiql) to visualize the API **GraphiQL** documentation. From there you can execute queries and mutations such as the examples below. The API endpoint itself is [http://0.0.0.0:5000/graphql](http://0.0.0.0:5000/graphql).
 
 ## Query
 ```
