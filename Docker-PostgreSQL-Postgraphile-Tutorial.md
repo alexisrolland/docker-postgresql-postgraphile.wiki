@@ -83,7 +83,7 @@ psql -h 0.0.0.0 -p 5432 -U postgres
 <tr><th>Parameter</th><th>Description</th></tr>
 <tr><td><b>-h</b></td><td>Host, defaulted to <b>0.0.0.0 since the container runs on your local machine.</b>.</td></tr>
 <tr><td><b>-p</td><td>Port, the port opened in the previous step is <b>5432</b> which is the default port for PostgreSQL.</td></tr>
-<tr><td><b>-U</td><td>User, the default database user is <b>postgres</b>.</td></tr>
+<tr><td><b>-U</td><td>User, the database superuser is <b>postgres</b> by default.</td></tr>
 </table>
 
 Execute the following SQL statements to create the database and tables:
