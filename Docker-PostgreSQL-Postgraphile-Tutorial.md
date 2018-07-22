@@ -51,8 +51,7 @@ $ docker run --name psql -v /home/user/project/postgresql/data:/var/lib/postgres
 <tr><th>Parameter</th><th>Description</th></tr>
 <tr><td><b>--name</b></td><td>Name of the container. Value is <b>psql</b> in the example above but you can pick a name of your choice.</td></tr>
 <tr><td><b>-v</td><td>Volume, mapping between the project folder on your host machine and the PostgreSQL folder in your container, in format <b>host_folder:container_folder</b>.<br><br>All the files generated in the <b>container_folder</b> will be copied in the <b>host_folder</b> so that you can preserve and retrieve your data when stopping/restarting the container.<br><br> If the host folder does not exist, it will be automatically created.</td></tr>
-<tr><td><b>-e</td><td>Environment variables for the container.
-<ul><li><b>POSTGRES_PASSWORD</b>: Password of PostgreSQL superuser. Value is <b>1234</b> in the example above but you should pick a stronger password of your choice.</li></ul></td></tr>
+<tr><td><b>-e</td><td>Environment variables for the container. <b>POSTGRES_PASSWORD</b>: sets the password of PostgreSQL superuser. Value is <b>1234</b> in the example above but you should pick a stronger password of your choice.</td></tr>
 <tr><td><b>-p</td><td>Port, mapping between the port of your host machine and the port of your container, in format <b>host_port:container_port</b>.</td></tr>
 <tr><td><b>-d</td><td>Run the container as a deamon.</td></tr>
 <tr><td><b>postgres:alpine</b></td><td>Name of the Docker image to use to run the container.</td></tr>
