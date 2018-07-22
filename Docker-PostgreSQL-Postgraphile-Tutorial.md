@@ -129,9 +129,19 @@ INSERT INTO <your_schema>.<child_table> (name, description, parent_table_id) VAL
 
 Verify data was correctly inserted with the following SQL statement.
 ```
-SELECT *
+SELECT A.id, A.name, A.description, B.id, B.name, B.description
 FROM <your_schema>.<parent_table> A
 INNER JOIN <your_schema>.<child_table> B ON A.id=B.parent_table_id;
+```
+
+It should output the following data set.
+```
+ id |     name      |     description      | id |     name     |     description     
+----+---------------+----------------------+----+--------------+---------------------
+  1 | Parent name 1 | Parent description 1 |  1 | Child name 1 | Child description 1
+  2 | Parent name 2 | Parent description 2 |  2 | Child name 2 | Child description 2
+  3 | Parent name 3 | Parent description 3 |  3 | Child name 3 | Child description 3
+(3 rows)
 ```
 
 Exit `psql` by typing the command `\q`.
