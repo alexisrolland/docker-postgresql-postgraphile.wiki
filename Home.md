@@ -7,3 +7,5 @@
   * [Insert data](https://github.com/alexisrolland/docker-postgresql-postgraphile/wiki/Docker-PostgreSQL-Postgraphile-Tutorial#insert-data)
 * [Run Postgraphile Docker image](https://github.com/alexisrolland/docker-postgresql-postgraphile/wiki/Docker-PostgreSQL-Postgraphile-Tutorial#run-postgraphile-docker-image)
 * [Test GraphQL API](https://github.com/alexisrolland/docker-postgresql-postgraphile/wiki/Docker-PostgreSQL-Postgraphile-Tutorial#test-graphql-api)
+  * [Query](https://github.com/alexisrolland/docker-postgresql-postgraphile/wiki/Docker-PostgreSQL-Postgraphile-Tutorial#query)
+  * [Mutation](https://github.com/alexisrolland/docker-postgresql-postgraphile/wiki/Docker-PostgreSQL-Postgraphile-Tutorial#mutation)
