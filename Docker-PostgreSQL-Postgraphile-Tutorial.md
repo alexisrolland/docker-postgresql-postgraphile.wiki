@@ -77,6 +77,14 @@ psql -h 0.0.0.0 -p 5432 -U postgres
 <tr><td><b>-U</td><td>User, default user is <b>postgres</b>.</td></tr>
 </table>
 
+The database will contain two tables:
+* `parent_table`: list of parent records
+* `child_table`: list of child records
+
+There is a relationship between `parent_table` and `child_table` as one parent record can have one or several children records. It is a "one-to-many" relationship (one parent, many children). The `parent_table_id` column in the `child_table` will be used as a foreign key of the `parent_table`.
+
+![Data Model](https://github.com/alexisrolland/docker-postgresql-postgraphile/blob/master/doc/data_model.png)
+
 Execute the following SQL statements to create the database and tables:
 ```
 CREATE DATABASE <your_database>;
