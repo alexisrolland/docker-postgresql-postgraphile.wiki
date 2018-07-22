@@ -19,11 +19,10 @@ $ sudo apt-get update
 $ sudo apt-get install docker-ce
 ```
 
-Add your user to the `docker` group to setup permissions.
+Add your user to the `docker` group to setup permissions. **Make sure to restart your machine after executing this command.**
 ```
 $ sudo usermod -a -G docker <username>
 ```
-**Make sure to restart your machine after executing the command.**
 
 Test your Docker installation.
 ```
