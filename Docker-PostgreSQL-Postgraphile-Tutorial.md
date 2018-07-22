@@ -18,10 +18,14 @@ $ sudo apt-get install docker-ce
 ```
 
 Add your user to the `docker` group to setup permissions.
-```$ sudo usermod -a -G docker <username>```
+```
+$ sudo usermod -a -G docker <username>
+```
 
 Test your Docker installation.
-```$ docker run hello-world```
+```
+$ docker run hello-world
+```
 
 Remove the `hello-world` image.
 ```
