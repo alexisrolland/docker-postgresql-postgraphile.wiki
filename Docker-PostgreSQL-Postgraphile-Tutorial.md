@@ -120,7 +120,7 @@ COMMENT ON TABLE your_schema.child_table IS
 
 ## Insert data
 Execute the following SQL statements to populate the tables with some dummy data.
-```
+```sql
 INSERT INTO your_schema.parent_table (name, description) VALUES
 ('Parent name 1', 'Parent description 1'),
 ('Parent name 2', 'Parent description 2'),
@@ -133,7 +133,7 @@ INSERT INTO your_schema.child_table (name, description, parent_table_id) VALUES
 ```
 
 Verify data was correctly inserted with the following SQL statement.
-```
+```sql
 SELECT A.id, A.name, A.description, B.id, B.name, B.description
 FROM your_schema.parent_table A
 INNER JOIN your_schema.child_table B ON A.id=B.parent_table_id;
