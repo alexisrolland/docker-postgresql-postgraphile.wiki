@@ -23,6 +23,7 @@ Add your user to the `docker` group to setup permissions.
 ```
 $ sudo usermod -a -G docker <username>
 ```
+**Make sure to restart your machine after executing the command.**
 
 Test your Docker installation.
 ```
