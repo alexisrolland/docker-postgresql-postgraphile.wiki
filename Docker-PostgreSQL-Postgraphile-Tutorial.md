@@ -29,7 +29,7 @@ Test your Docker installation.
 $ docker run hello-world
 ```
 
-Remove the `hello-world` image.
+Remove the `hello-world` image once you're done.
 ```
 $ docker image ls
 $ docker rm -fv hello-world
@@ -50,31 +50,31 @@ $ docker run --name <container_name> -v /home/<user>/<project>/postgresql/data:/
 <table>
 <tr><th>Parameter</th><th>Description</th></tr>
 <tr><td><b>--name</b></td><td>Name of the container, replace <b>container_name</b> by the name of your choice.</td></tr>
-<tr><td><b>-v</td><td>Volume, mapping between the project folder on your host machine and the postgreSQL folder in your container in format <b>host_folder:container_folder</b>. All the files generated in the <b>container_folder</b> will be copied in the <b>host_folder</b> so that you can preserve and retrieve your data when stopping/restarting the container.</td></tr>
-<tr><td><b>-e</td><td>password of the <b>postgres</b> database user, replace <b>password</b> by a password of your choice.</td></tr>
-<tr><td><b>-p</td><td>Port, mapping between the port of your host machine and the port of your container in format <b>host_port:container_port</b>.</td></tr>
+<tr><td><b>-v</td><td>Volume, mapping between the project folder on your host machine and the PostgreSQL folder in your container, in format <b>host_folder:container_folder</b>.<br><br>All the files generated in the <b>container_folder</b> will be copied in the <b>host_folder</b> so that you can preserve and retrieve your data when stopping/restarting the container.</td></tr>
+<tr><td><b>-e</td><td>password of the default database user named <b>postgres</b>. Replace <b>password</b> by a password of your choice.</td></tr>
+<tr><td><b>-p</td><td>Port, mapping between the port of your host machine and the port of your container, in format <b>host_port:container_port</b>.</td></tr>
 <tr><td><b>-d</td><td>Run the container as a deamon.</td></tr>
 <tr><td><b>postgres:alpine</b></td><td>Name of the Docker image to use to run the container.</td></tr>
 </table>
 
 # Create PostgreSQL database
 The database will contain two tables:
-* `parent_table`: list of parent records
-* `child_table`: list of child records
+* `parent_table`
+* `child_table`
 
 There is a relationship between `parent_table` and `child_table` as one parent record can have one or several children records. It is a "one-to-many" relationship (one parent, many children). The `parent_table_id` column in the `child_table` will be used as a foreign key of the `parent_table`.
 
 ![Data Model](https://github.com/alexisrolland/docker-postgresql-postgraphile/blob/master/doc/data_model.png)
 
 ## Install psql client
-Install the `psql` client to connect to the `postgres` container.
+Install the `psql` client to connect to the `postgres` container. This will allow to execute SQL statements on the database.
 ```
 $ sudo apt-get install postgresql-client-common
 $ sudo apt-get install postgresql-client
 ```
 
 ## Create database and tables
-The following command opens a connection to the `postgres` container. When prompted for the password, type the value you used for the **-e** parameter when running the container.
+The following command opens a connection to the PostgreSQL database. When prompted for the password, type the value you used for the **-e** parameter when running the container.
 ```
 psql -h 0.0.0.0 -p 5432 -U postgres
 ```
@@ -82,19 +82,19 @@ psql -h 0.0.0.0 -p 5432 -U postgres
 **Parameters description:**
 <table>
 <tr><th>Parameter</th><th>Description</th></tr>
-<tr><td><b>-h</b></td><td>Host, defaulted to <b>0.0.0.0</b>.</td></tr>
+<tr><td><b>-h</b></td><td>Host, defaulted to <b>0.0.0.0 since the container runs on your local machine.</b>.</td></tr>
 <tr><td><b>-p</td><td>Port, the port opened in the previous step is <b>5432</b> which is the default port for PostgreSQL.</td></tr>
-<tr><td><b>-U</td><td>User, default user is <b>postgres</b>.</td></tr>
+<tr><td><b>-U</td><td>User, the default database user is <b>postgres</b>.</td></tr>
 </table>
 
 Execute the following SQL statements to create the database and tables:
 ```
-CREATE DATABASE <your_database>;
-\connect <your_database>;
+CREATE DATABASE your_database;
+\connect your_database;
 
-CREATE SCHEMA <your_schema>;
+CREATE SCHEMA your_schema;
 
-CREATE TABLE <your_schema>.<parent_table> (
+CREATE TABLE your_schema.parent_table (
     id SERIAL PRIMARY KEY,
     name TEXT,
     description TEXT,
@@ -102,29 +102,31 @@ CREATE TABLE <your_schema>.<parent_table> (
     updated_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-COMMENT ON TABLE <your_schema>.<parent_table> IS 'Provide a description for your parent table.';
+COMMENT ON TABLE your_schema.parent_table IS
+'Provide a description for your parent table.';
 
-CREATE TABLE <your_schema>.<child_table> (
+CREATE TABLE your_schema.child_table (
     id SERIAL PRIMARY KEY,
     name TEXT,
     description TEXT,
     created_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    parent_table_id INTEGER NOT NULL REFERENCES <your_schema>.<parent_table>(id)
+    parent_table_id INTEGER NOT NULL REFERENCES your_schema.parent_table(id)
 );
 
-COMMENT ON TABLE <your_schema>.<child_table> IS 'Provide a description for your child table.';
+COMMENT ON TABLE your_schema.child_table IS
+'Provide a description for your child table.';
 ```
 
 ## Insert data
 Execute the following SQL statements to populate the tables with some dummy data.
 ```
-INSERT INTO <your_schema>.<parent_table> (name, description) VALUES
+INSERT INTO your_schema.parent_table (name, description) VALUES
 ('Parent name 1', 'Parent description 1'),
 ('Parent name 2', 'Parent description 2'),
 ('Parent name 3', 'Parent description 3');
 
-INSERT INTO <your_schema>.<child_table> (name, description, parent_table_id) VALUES
+INSERT INTO your_schema.child_table (name, description, parent_table_id) VALUES
 ('Child name 1', 'Child description 1', 1),
 ('Child name 2', 'Child description 2', 2),
 ('Child name 3', 'Child description 3', 3);
@@ -133,8 +135,8 @@ INSERT INTO <your_schema>.<child_table> (name, description, parent_table_id) VAL
 Verify data was correctly inserted with the following SQL statement.
 ```
 SELECT A.id, A.name, A.description, B.id, B.name, B.description
-FROM <your_schema>.<parent_table> A
-INNER JOIN <your_schema>.<child_table> B ON A.id=B.parent_table_id;
+FROM your_schema.parent_table A
+INNER JOIN your_schema.child_table B ON A.id=B.parent_table_id;
 ```
 
 It should output the following data set.
@@ -164,15 +166,17 @@ $ docker run --name <container_name> -p 5000:5000 graphile/postgraphile --connec
 <table>
 <tr><th>Parameter</th><th>Description</th></tr>
 <tr><td><b>--name</b></td><td>Name of the container, replace <b>container_name</b> by the name of your choice.</td></tr>
-<tr><td><b>-p</td><td>Port, mapping between the port of your host machine and the port of your container in format <b>host_port:container_port</b>. In the command above the ports are both set to 5000.</td></tr>
+<tr><td><b>-p</td><td>Port, mapping between the port of your host machine and the port of your container, in format <b>host_port:container_port</b>. In the command above the ports are both set to 5000.</td></tr>
 <tr><td><b>graphile/postgraphile</td><td>Name of the Docker image to use to run the container.</td></tr>
 <tr><td><b>--connection</td><td>Connection string to the PostgreSQL container and database, in format <b>postgres://db_user:password@ip:container_port/your_database --schema your_schema</b>.
 <br><br>In the command above the values are set as below:
 <br>- <b>db_user</b>: default user is <b>postgres</b>.
-<br>- <b>password</b>: the password your defined for this user when running the postgres container
+<br>- <b>password</b>: the password your defined for this user when running the postgres container.
 <br>- <b>ip</b>: IP address of your local machine. You can find it by typing <b>ifconfig</b> in a terminal window.
 <br>- <b>container_port</b>: Port opened on the postgres container.
 <br>- <b>your_database</b>: Name of the PostgreSQL database you have created.
 <br>- <b>your_schema</b>: Name of the schema you have created in your database.</td></tr>
 <tr><td><b>--watch</b></td><td>The watch flag automatically detects changes done to the database and reload the GraphiQL interface accordingly.</td></tr>
 </table>
+
+# Test GraphQL API
