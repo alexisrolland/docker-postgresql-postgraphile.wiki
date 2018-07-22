@@ -43,14 +43,14 @@ $ docker pull postgres:alpine
 
 Run a Docker container using the `postgres:alpine` image. In order to preserve the database and data created in the container the image must be run with the following parameters:
 ```
-$ docker run --name <container_name> -v /home/<user>/<project>/postgresql/data:/var/lib/postgresql/data -e POSTGRES_PASSWORD=<password> -p 5432:5432 -d postgres:alpine
+$ docker run --name psql -v /home/user/project/postgresql/data:/var/lib/postgresql/data -e POSTGRES_PASSWORD=1234 -p 5432:5432 -d postgres:alpine
 ```
 
 **Parameters description:**
 <table>
 <tr><th>Parameter</th><th>Description</th></tr>
-<tr><td><b>--name</b></td><td>Name of the container, replace <b>container_name</b> by the name of your choice.</td></tr>
-<tr><td><b>-v</td><td>Volume, mapping between the project folder on your host machine and the PostgreSQL folder in your container, in format <b>host_folder:container_folder</b>.<br><br>All the files generated in the <b>container_folder</b> will be copied in the <b>host_folder</b> so that you can preserve and retrieve your data when stopping/restarting the container.</td></tr>
+<tr><td><b>--name</b></td><td>Name of the container. Value is <b>psql</b> in the example above but you can pick a name of your choice.</td></tr>
+<tr><td><b>-v</td><td>Volume, mapping between the project folder on your host machine and the PostgreSQL folder in your container, in format <b>host_folder:container_folder</b>.<br><br>All the files generated in the <b>container_folder</b> will be copied in the <b>host_folder</b> so that you can preserve and retrieve your data when stopping/restarting the container.<br><br> If the host folder does not exist, it will be automatically created.</td></tr>
 <tr><td><b>-e</td><td>password of the default database user named <b>postgres</b>. Replace <b>password</b> by a password of your choice.</td></tr>
 <tr><td><b>-p</td><td>Port, mapping between the port of your host machine and the port of your container, in format <b>host_port:container_port</b>.</td></tr>
 <tr><td><b>-d</td><td>Run the container as a deamon.</td></tr>
