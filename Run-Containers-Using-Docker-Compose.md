@@ -123,6 +123,14 @@ networks:
 <tr><td><b>command</td><td>Command to be executed after the container starts. Each argument must be provided in a separate list item.</td></tr>
 </table>
 
+Finally, you can run build your image and run your containers all at once using the following command:
+```
+$ cd docker-postgresql-postgraphile
+$ docker-compose up
+```
+
+### Some more tips
+
 # Next
 Now your containers are running and you can test the GraphQL API.
 * ### [Test GraphQL API](https://github.com/alexisrolland/docker-postgresql-postgraphile/wiki/Test-GraphQL-API)
