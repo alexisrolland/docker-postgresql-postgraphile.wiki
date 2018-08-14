@@ -1,4 +1,3 @@
-# Introduction
 The objective of this tutorial is to describe step by step how to create a GraphQL API using **Docker**, **PostgreSQL** and **Postgraphile**. It has been developed and tested on a virtual machine running **Linux Ubuntu 18.04 LTS**.
 
 A the end of this tutorial, you will have a GraphQL API exposing data from a PostgreSQL database, both running locally on your machine in separate Docker containers.
