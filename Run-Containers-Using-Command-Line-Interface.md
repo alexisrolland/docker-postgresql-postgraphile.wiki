@@ -145,4 +145,5 @@ $ docker run --name pgql -p 5000:5000 -d graphile/postgraphile --connection post
 </table>
 
 # Next
-### [Test GraphQL API](https://github.com/alexisrolland/docker-postgresql-postgraphile/wiki/Test-GraphQL-API)
+Now your containers are running and you can test the GraphQL API.
+* ### [Test GraphQL API](https://github.com/alexisrolland/docker-postgresql-postgraphile/wiki/Test-GraphQL-API)
