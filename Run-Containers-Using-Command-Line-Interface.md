@@ -143,3 +143,6 @@ $ docker run --name pgql -p 5000:5000 -d graphile/postgraphile --connection post
 <tr><td><b>--schema</b></td><td>Name of the schema in the PostgeSQL database.</td></tr>
 <tr><td><b>--watch</b></td><td>The watch flag automatically detects changes done to the database and reload the GraphiQL interface accordingly.</td></tr>
 </table>
+
+# Next
+### [Test GraphQL API](https://github.com/alexisrolland/docker-postgresql-postgraphile/wiki/Test-GraphQL-API)
