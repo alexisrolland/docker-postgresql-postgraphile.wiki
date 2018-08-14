@@ -38,8 +38,13 @@ $ docker rmi -f hello-world
 ```
 
 ## Install Docker Compose
+Docker Compose helps you to run a network of several containers at once thanks to configuration files instead of providing all arguments in the command line interface. It makes it easier to manage your containers as command lines can become very long and unreadable due to the high number of arguments.
+
 Execute the following command in a terminal window.
 ```shellsession
 $ sudo apt install docker-compose
 ```
 
+For the next step of the tutorial, you can proceed in two ways:
+* Run your containers with dedicated command lines
+* Run your containers with Docker Compose
