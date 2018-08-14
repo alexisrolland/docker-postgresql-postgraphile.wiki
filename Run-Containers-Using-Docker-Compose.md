@@ -111,7 +111,7 @@ networks:
 <table>
 <tr><th>Parameter</th><th>Description</th></tr>
 <tr><td><b>db & graphql</b></td><td>Names of the services run by Docker Compose.</td></tr>
-<tr><td><b>container_namel</b></td><td>Guess what? It's the container name!</td></tr>
+<tr><td><b>container_name</b></td><td>Guess what? It's the container name!</td></tr>
 <tr><td><b>image</b></td><td>Name of the image to use to run the container.</td></tr>
 <tr><td><b>build</b></td><td>When a build context is provided, Docker Compose will build a custom image using the Dockerfile located in the context folder.</td></tr>
 <tr><td><b>context</b></td><td>Indicates the folder where to find the Dockerfile to build the image.</td></tr>
