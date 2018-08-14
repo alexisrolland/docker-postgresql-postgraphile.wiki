@@ -144,7 +144,6 @@ $ sudo rm -R data
 You can also run services independently by specifying their names.
 ```shell
 $ docker-compose up db
-# or
 $ docker-compose up graphql
 ```
 
