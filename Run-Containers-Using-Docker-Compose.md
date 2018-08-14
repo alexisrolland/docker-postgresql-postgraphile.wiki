@@ -123,7 +123,7 @@ networks:
 <tr><td><b>command</td><td>Command to be executed after the container starts. Each argument must be provided in a separate list item.</td></tr>
 </table>
 
-Finally, you can run build your image and run your containers all at once using the following command:
+Finally, you can build your images and run your containers all at once using the following Docker Compose command from the root of the project where you have `docker-compose.yml`:
 ```
 $ cd docker-postgresql-postgraphile
 $ docker-compose up
