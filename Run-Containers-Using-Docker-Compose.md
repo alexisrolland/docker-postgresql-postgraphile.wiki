@@ -50,7 +50,7 @@ COPY ./init/ /docker-entrypoint-initdb.d/
 ```
 
 # Create Docker Compose File
-```
+```yml
 version: '3'
 services:
 
