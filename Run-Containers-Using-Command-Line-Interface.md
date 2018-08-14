@@ -9,7 +9,7 @@ Run a Docker container using the `postgres:alpine` image. In order to preserve t
 $ docker run --name psql -v /home/user/project/postgresql/data:/var/lib/postgresql/data -e POSTGRES_PASSWORD=1234 -p 5432:5432 -d postgres:alpine
 ```
 
-## Parameters description
+### Parameters description
 <table>
 <tr><th>Parameter</th><th>Description</th></tr>
 <tr><td><b>--name</b></td><td>Name of the container. Value is <b>psql</b> in the example above but you can pick a name of your choice.</td></tr>
@@ -41,7 +41,7 @@ The following command opens a connection to the PostgreSQL container. When promp
 psql -h 0.0.0.0 -p 5432 -U postgres
 ```
 
-## Parameters description
+### Parameters description
 <table>
 <tr><th>Parameter</th><th>Description</th></tr>
 <tr><td><b>-h</b></td><td>Host, defaulted to <b>0.0.0.0</b> since the container runs on your local machine.</td></tr>
@@ -124,7 +124,7 @@ In order to connect the Postgraphile container to the Postgres container, the `g
 $ docker run --name pgql -p 5000:5000 -d graphile/postgraphile --connection postgres://postgres:1234@host:5432/your_database --schema your_schema --watch
 ```
 
-## Parameters description
+### Parameters description
 <table>
 <tr><th>Parameter</th><th>Description</th></tr>
 <tr><td><b>--name</b></td><td>Name of the container. Value is <b>pgql</b> in the example above but you can pick a name of your choice.</td></tr>
