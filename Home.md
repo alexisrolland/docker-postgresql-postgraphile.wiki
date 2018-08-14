@@ -48,4 +48,3 @@ $ sudo apt install docker-compose
 For the next step of the tutorial, you can proceed in two ways. You can configure and run your containers manually using the CLI or you can run them using Docker Compose which is my preferred approach:
 ### [Run Containers Using Command Line Interface](https://github.com/alexisrolland/docker-postgresql-postgraphile/wiki/Run-Containers-Using-Command-Line-Interface)
 ### [Run Containers Using Docker Compose](https://github.com/alexisrolland/docker-postgresql-postgraphile/wiki/Run-Containers-Using-Docker-Compose)
-### [Test GraphQL API](https://github.com/alexisrolland/docker-postgresql-postgraphile/wiki/Test-GraphQL-API)
