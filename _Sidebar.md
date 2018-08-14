@@ -1,4 +1,3 @@
-* [Introduction](https://github.com/alexisrolland/docker-postgresql-postgraphile/wiki)
 * [Requirements](https://github.com/alexisrolland/docker-postgresql-postgraphile/wiki#requirements)
 * [Run Containers using Command Line Interface](https://github.com/alexisrolland/docker-postgresql-postgraphile/wiki/Run-Containers-Using-Command-Line-Interface)
 * [Run Containers using Docker Compose](https://github.com/alexisrolland/docker-postgresql-postgraphile/wiki/Run-Containers-Using-Docker-Compose)
