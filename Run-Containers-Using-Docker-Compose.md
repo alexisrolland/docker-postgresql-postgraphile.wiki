@@ -130,6 +130,23 @@ $ docker-compose up
 ```
 
 ### Some more tips
+If you have already built your images but want to force Docker Compose to rebuild them, you can do it with the following command.
+```shell
+$ docker-compose up --build
+```
+
+If you want to re-initialize the database, you would have to delete the files stored in your host machine as per the `volumes` configuration we indicated in the file `docker-compose.yml`.
+```shell
+$ cd docker-postgresql-postgraphile/db
+$ sudo rm -R data
+```
+
+You can also run services independently by specifying their names.
+```shell
+$ docker-compose up db
+# or
+$ docker-compose up graphql
+```
 
 # Next
 Now your containers are running and you can test the GraphQL API.
