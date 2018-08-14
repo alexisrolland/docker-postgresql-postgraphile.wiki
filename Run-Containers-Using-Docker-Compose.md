@@ -5,4 +5,5 @@
 # Create Docker Compose File
 
 # Next
-### [Test GraphQL API](https://github.com/alexisrolland/docker-postgresql-postgraphile/wiki/Test-GraphQL-API)
+Now your containers are running and you can test the GraphQL API.
+* ### [Test GraphQL API](https://github.com/alexisrolland/docker-postgresql-postgraphile/wiki/Test-GraphQL-API)
