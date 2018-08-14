@@ -1,4 +1,12 @@
 # Create Database Scripts
+The database will contain two tables:
+* `parent_table`
+* `child_table`
+
+There is a relationship between `parent_table` and `child_table` as one parent record can have one or several children records. It is a "one-to-many" relationship (one parent, many children). The `parent_table_id` column in the `child_table` will be used as a foreign key of the `parent_table`.
+
+![Data Model](https://github.com/alexisrolland/docker-postgresql-postgraphile/blob/master/doc/data_model.png)
+
 In the project repository, create the folders and file `/docker-postgresql-postgraphile/db/init/00-database.sql`. It should contain the following script that will create the database when the container starts.
 ```sql
 CREATE DATABASE your_database;
