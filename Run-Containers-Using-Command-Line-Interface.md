@@ -1,4 +1,4 @@
-# Run PostreSQL Docker image
+# Run PostgreSQL Docker image
 The following command downloads a [PostgreSQL docker image](https://hub.docker.com/_/postgres/) based on Alpine. Alpine is a minimal Linux distribution widely used for containers.
 ```
 $ docker pull postgres:alpine
