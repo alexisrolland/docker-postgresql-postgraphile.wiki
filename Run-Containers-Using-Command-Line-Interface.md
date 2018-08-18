@@ -1,11 +1,11 @@
 # Run PostgreSQL Docker image
 The following command downloads a [PostgreSQL docker image](https://hub.docker.com/_/postgres/) based on Alpine. Alpine is a minimal Linux distribution widely used for containers.
-```
+```shell
 $ docker pull postgres:alpine
 ```
 
 Run a Docker container using the `postgres:alpine` image. In order to preserve the database and data created in the container, the image must be run with the following parameters:
-```
+```shell
 $ docker run --name psql -v /home/user/project/postgresql/data:/var/lib/postgresql/data -e POSTGRES_PASSWORD=1234 -p 5432:5432 -d postgres:alpine
 ```
 
@@ -31,14 +31,14 @@ There is a relationship between `parent_table` and `child_table` as one parent r
 
 ## Install psql client
 Install the `psql` client to connect to the container running PostgreSQL. This will allow us to execute SQL statements on the container.
-```
+```shell
 $ sudo apt-get install postgresql-client
 ```
 
 ## Create database and tables
 The following command opens a connection to the PostgreSQL container. When prompted for the password, type the value you used for the **POSTGRES_PASSWORD** parameter.
-```
-psql -h 0.0.0.0 -p 5432 -U postgres
+```shell
+$ psql -h 0.0.0.0 -p 5432 -U postgres
 ```
 
 ### Parameters description
@@ -115,12 +115,12 @@ Exit `psql` by typing the command `\q`.
 
 # Run Postgraphile Docker image
 The following command downloads a [Postgraphile docker image](https://hub.docker.com/r/graphile/postgraphile/).
-```
+```shell
 $ docker pull graphile/postgraphile
 ```
 
 In order to connect the Postgraphile container to the Postgres container, the `graphile/postgraphile` image must be run with the following parameters:
-```
+```shell
 $ docker run --name pgql -p 5000:5000 -d graphile/postgraphile --connection postgres://postgres:1234@host:5432/your_database --schema your_schema --watch
 ```
 
