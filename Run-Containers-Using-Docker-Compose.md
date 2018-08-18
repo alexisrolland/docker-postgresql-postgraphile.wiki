@@ -55,7 +55,7 @@ INSERT INTO your_schema.child_table (name, description, parent_table_id) VALUES
 
 # Create PostgreSQL Dockerfile
 Create the file `/docker-postgresql-postgraphile/db/Dockerfile`. It contains the instructions to indicate which base Docker image to use and to copy the database initialization scripts inside the container.
-```
+```dockerfile
 FROM postgres:10.4-alpine
 COPY ./init/ /docker-entrypoint-initdb.d/
 ```
@@ -125,7 +125,7 @@ networks:
 
 # Run Your Containers
 Finally, you can build your images and run your containers all at once using the following Docker Compose command from the root of the project (where you have `docker-compose.yml`):
-```
+```shell
 $ cd docker-postgresql-postgraphile
 $ docker-compose up
 ```
