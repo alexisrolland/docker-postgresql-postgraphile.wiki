@@ -56,7 +56,7 @@ INSERT INTO your_schema.child_table (name, description, parent_table_id) VALUES
 # Create PostgreSQL Dockerfile
 Create the file `/docker-postgresql-postgraphile/db/Dockerfile`. It contains the instructions to indicate which base Docker image to use and to copy the database initialization scripts inside the container.
 ```dockerfile
-FROM postgres:10.4-alpine
+FROM postgres:alpine
 COPY ./init/ /docker-entrypoint-initdb.d/
 ```
 
