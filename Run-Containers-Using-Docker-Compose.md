@@ -78,8 +78,6 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: 1234  # To be moved to environment file
       POSTGRES_DATABASE: your_database
-    expose:
-      - 5432
     ports:
       - 5432:5432
     networks:
@@ -93,8 +91,6 @@ services:
       - db
     environment:
       DATABASE_URL: postgres://postgres:1234@db:5432/your_database # To be moved to environment file
-    expose:
-      - 5000
     ports:
       - 5000:5000
     command: ["postgraphile", "--connection", $DATABASE_URL, "--host", "0.0.0.0", "--port", "5000", "--schema", "your_schema"]
