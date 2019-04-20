@@ -140,45 +140,77 @@ FROM postgres:alpine
 COPY ./init/ /docker-entrypoint-initdb.d/
 ```
 
-# Create Docker Compose File
+# Docker Configuration
+## Create Docker Volume
+Due to Docker compatibility issues on Windows machines, I recommend to manually create a Docker volume instead of directly mounting external folders in your Docker containers. This volume will be used to persist the data stored in the PostgreSQL database. Execute the following command.
+
+```
+$ docker volume create my-db-volume
+```
+
+## Create Docker Network
+This custom network is used to connect the different containers between each others.
+```
+$ docker network create my-network
+```
+
+## Create Configuration File
+Create a text file named .env at the root of the repository using the template below. This file is used by Docker Compose to load configuration parameters into environment variables. Make sure to update the postgres user password for both POSTGRES_PASSWORD and DATABASE_URL parameters..
+```
+# DB
+# Parameters used by my-db container
+POSTGRES_DB=my_database
+POSTGRES_USER=postgres
+POSTGRES_PASSWORD=change_me
+
+# GRAPHQL
+# Parameters used by my-graphql container
+DATABASE_URL=postgres://postgres:change_me@db:5432/my_database
+```
+
+## Create Docker Compose File
 Finally create the file `/docker-postgresql-postgraphile/docker-compose.yml`. It contains the configuration to use when starting the containers with Docker Compose.
 ```yml
 version: '3'
 services:
 
   db:
-    container_name: psql
+    container_name: my-db
     restart: always
-    image: psql
+    image: my-db
     build:
       context: ./db
     volumes:
-      - ./db/data/:/var/lib/postgresql/data
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: 1234  # To be moved to environment file
-      POSTGRES_DATABASE: your_database
+      - my-db-volume:/var/lib/postgresql/data
+    env_file:
+        - ./.env
+    networks:
+      - default
     ports:
       - 5432:5432
-    networks:
-      - psql-pgql
 
   graphql:
-    container_name: pgql
+    container_name: my-graphql
     restart: always
     image: graphile/postgraphile
+    env_file:
+      - ./.env
     depends_on:
       - db
-    ports:
-      - 5000:5000
-    command: ["postgraphile", "--connection", "postgres://postgres:1234@db:5432/your_database", "--host", "0.0.0.0", "--port", "5000", "--schema", "your_schema"]
-    links:
-      - db
     networks:
-      - psql-pgql
+      - default
+    ports:
+      - 5433:5433
+    command: ["postgraphile", "--connection", "${DATABASE_URL}", "--port", "5433", "--schema", "my_schema"]
 
 networks:
-  psql-pgql:
+  default:
+    external:
+      name: my-network
+
+volumes:
+  my-db-volume:
+    external: true
 ```
 
 ### Parameters description
@@ -197,31 +229,42 @@ networks:
 <tr><td><b>command</td><td>Command to be executed after the container starts. Each argument must be provided in a separate list item.</td></tr>
 </table>
 
-# Run Your Containers
-Finally, you can build your images and run your containers all at once using the following Docker Compose command from the root of the project (where you have `docker-compose.yml`):
+# Run Containers
+Finally, you can build your images and run your containers all at once using the following Docker Compose command from the root of the project (where you have the file `docker-compose.yml`):
 ```shell
 $ cd docker-postgresql-postgraphile
 $ docker-compose up
 ```
 
-### Some more tips
-If you have already built your images but want to force Docker Compose to rebuild them, you can do it with the following command.
+## Tips
+You can run containers in the background as daemon with the command:
 ```shell
-$ docker-compose up --build
+$ cd docker-postgresql-postgraphile
+$ docker-compose up -d
 ```
 
-If you want to re-initialize the database, you would have to delete the files stored in your host machine as per the `volumes` configuration we indicated in the file `docker-compose.yml`.
+To re-initialize the database, you would have to run the following commands. Make sure you kill the existing running containers.
 ```shell
-$ cd docker-postgresql-postgraphile/db
-$ sudo rm -R data
+$ cd docker-postgresql-postgraphile
+
+# Stop running containers
+$ docker-compose down
+
+# Delete and recreate volume
+$ docker volume rm my-db-volume
+$ docker volume create my-db-volume
+
+# Delete database image to force rebuild
+$ docker rmi my-db
+
+# Run containers (will automatically rebuild the image)
+$ docker-compose up
 ```
 
-You can also run services independently by specifying their names.
+You can also containers one by one by specifying their names.
 ```shell
 $ docker-compose up db
 $ docker-compose up graphql
 ```
 
-# Next
-Now your containers are running and you can test the GraphQL API.
-* ### [Test GraphQL API](https://github.com/alexisrolland/docker-postgresql-postgraphile/wiki/Test-GraphQL-API)
+# Tests GraphQL API
