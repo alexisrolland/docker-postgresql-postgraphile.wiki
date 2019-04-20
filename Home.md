@@ -13,6 +13,9 @@
   * [Create Configuration File](#create-configuration-file)
   * [Create Docker Compose File](#create-docker-compose-file)
 * [Run Containers](#run-containers)
+  * [Initialize Database](#initialize-database)
+  * [Run All Containers](#run-all-containers)
+  * [Tips](#tips)
 * [Tests GraphQL API](#test-graphql-api)
 
 # Introduction
@@ -229,7 +232,15 @@ volumes:
 </table>
 
 # Run Containers
-Finally, you can build your images and run your containers all at once using the following Docker Compose command from the root of the project (where you have the file `docker-compose.yml`):
+## Initialize Database
+Build the database image and run its container with the following command to initialize it:
+```shell
+$ cd docker-postgresql-postgraphile
+$ docker-compose up db
+```
+
+## Run All Containers
+Finally, you can run all your containers at once using the following command:
 ```shell
 $ cd docker-postgresql-postgraphile
 $ docker-compose up
