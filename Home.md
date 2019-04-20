@@ -53,6 +53,14 @@ Execute the following command in a terminal window.
 $ sudo apt install docker-compose
 ```
 
+## Install Docker on Windows Pro
+### Docker Desktop for Windows
+Install Docker Community Edition for Windows from the following the URL: [Docker Desktop for Windows](https://hub.docker.com/editions/community/docker-ce-desktop-windows). Just follow the default installation settings. It comes automatically with Docker Compose.
+
+## Install Docker on Windows Home
+### Docker Toolbox for Windows
+Install Docker Toolbox for Windows from the following the URL: [Docker Toolbox for Windows](https://docs.docker.com/toolbox/overview).  Just follow the default installation settings. It comes automatically with Docker Compose.
+
 # Next
 For the next step of the tutorial, you can proceed in two ways. You can configure and run your containers manually using the CLI or you can run them using Docker Compose which is my preferred approach:
 * ### [Run Containers Using Command Line Interface](https://github.com/alexisrolland/docker-postgresql-postgraphile/wiki/Run-Containers-Using-Command-Line-Interface)
