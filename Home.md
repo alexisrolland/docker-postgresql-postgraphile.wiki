@@ -10,7 +10,7 @@
 * [Docker Configuration](#docker-compose-configuration)
   * [Create Docker Volume](#create-docker-volume)
   * [Create Docker Network](#create-docker-volume)
-  * [Create Configuration File)(#create-configuration-file)
+  * [Create Configuration File](#create-configuration-file)
   * [Create Docker Compose File](#create-docker-compose-file)
 * [Run Containers](#run-containers)
 * [Tests GraphQL API](#test-graphql-api)
