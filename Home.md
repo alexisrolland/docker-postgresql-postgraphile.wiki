@@ -17,6 +17,8 @@
   * [Run All Containers](#run-all-containers)
   * [Tips](#tips)
 * [Tests GraphQL API](#test-graphql-api)
+  *[Query](#query)
+  *[Mutation](#mutation)
 
 # Introduction
 The objective of this tutorial is to describe step by step how to create a GraphQL API using **Docker**, **PostgreSQL** and **Postgraphile**. It has been developed and tested on:
@@ -240,19 +242,19 @@ $ docker-compose up db
 ```
 
 ## Run All Containers
-Finally, you can run all your containers at once using the following command:
+Finally, you can run your containers using the following commands. Note the argument `-d` is to run the containers in the 
+ background:
 ```shell
 $ cd docker-postgresql-postgraphile
-$ docker-compose up
+$ docker-compose up -d db
+$ docker-compose up -d graphql
 ```
+You can navigate to the following URL to access the interactive documentation of your API:
+* Linux: `http://localhost:5433/graphiql`
+* Windows Pro: `http://localhost:5433/graphiql`
+* Windows Home: `http://<your_docker_ip>:5433/graphiql`, you can get `<your_docker_ip>` with the command `docker-machine ip`
 
 ## Tips
-You can run containers in the background as daemon with the command:
-```shell
-$ cd docker-postgresql-postgraphile
-$ docker-compose up -d
-```
-
 To re-initialize the database, you would have to run the following commands. Make sure you kill the existing running containers.
 ```shell
 $ cd docker-postgresql-postgraphile
@@ -278,3 +280,46 @@ $ docker-compose up graphql
 ```
 
 # Tests GraphQL API
+Navigate to [http://0.0.0.0:5000/graphiql](http://0.0.0.0:5000/graphiql) to visualize the API **GraphiQL** documentation. From there you can execute queries and mutations such as the examples below. The API endpoint itself is [http://0.0.0.0:5000/graphql](http://0.0.0.0:5000/graphql).
+
+## Query
+```
+query {
+  allParentTables {
+    nodes {
+      id
+      name
+      description
+      childTablesByParentTableId {
+        nodes {
+          id
+          name
+          description
+        }
+      }
+    }
+  }
+}
+```
+![Query](https://github.com/alexisrolland/docker-postgresql-postgraphile/blob/master/doc/query.png)
+
+## Mutation
+```
+mutation {
+  createParentTable(
+    input: {
+      parentTable: {
+        name: "Parent name 4"
+        description: "Parent description 4"
+      }
+    }
+  ) {
+    parentTable {
+      id
+      name
+      description
+    }
+  }
+}
+```
+![Mutation](https://github.com/alexisrolland/docker-postgresql-postgraphile/blob/master/doc/mutation.png)
