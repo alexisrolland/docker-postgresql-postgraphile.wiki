@@ -16,7 +16,7 @@
   * [Initialize Database](#initialize-database)
   * [Run All Containers](#run-all-containers)
   * [Tips](#tips)
-* [Tests GraphQL API](#test-graphql-api)
+* [Test GraphQL API](#test-graphql-api)
   * [Query](#query)
   * [Mutation](#mutation)
 
@@ -279,7 +279,7 @@ $ docker-compose up db
 $ docker-compose up graphql
 ```
 
-# Tests GraphQL API
+# Test GraphQL API
 Navigate to [http://0.0.0.0:5000/graphiql](http://0.0.0.0:5000/graphiql) to visualize the API **GraphiQL** documentation. From there you can execute queries and mutations such as the examples below. The API endpoint itself is [http://0.0.0.0:5000/graphql](http://0.0.0.0:5000/graphql).
 
 ## Query
