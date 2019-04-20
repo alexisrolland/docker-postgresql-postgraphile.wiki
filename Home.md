@@ -1,11 +1,20 @@
-The objective of this tutorial is to describe step by step how to create a GraphQL API using **Docker**, **PostgreSQL** and **Postgraphile**. It has been developed and tested on a virtual machine running **Linux Ubuntu 18.04 LTS**.
+The objective of this tutorial is to describe step by step how to create a GraphQL API using **Docker**, **PostgreSQL** and **Postgraphile**. It has been developed and tested on:
+* Linux
+* Windows Pro
+* Windows Home
 
 A the end of this tutorial, you will have a GraphQL API exposing data from a PostgreSQL database, both running locally on your machine in separate Docker containers.
 
 ![Architecture](https://github.com/alexisrolland/docker-postgresql-postgraphile/blob/master/doc/architecture.png)
 
 # Requirements
-## Install Docker
+Install Docker and Docker Compose on your machine if you don't already have it:
+* [Install Docker and Docker Compose on Linux]()
+* [Install Docker on Windows Pro]()
+* [Install Docker on Windows Home]()
+
+## Install Docker and Docker Compose on Linux
+### Docker
 Add the Docker repository to your Linux repository. Execute the following commands in a terminal window.
 ```shell
 $ sudo apt-get update
@@ -36,7 +45,7 @@ $ docker image ls
 $ docker rmi -f hello-world
 ```
 
-## Install Docker Compose
+### Docker Compose
 Docker Compose helps you to run a network of several containers at once thanks to configuration files instead of providing all arguments in the command line interface. It makes it easier to manage your containers as command lines can become very long and unreadable due to the high number of arguments.
 
 Execute the following command in a terminal window.
