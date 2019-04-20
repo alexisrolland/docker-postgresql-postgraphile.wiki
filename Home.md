@@ -10,8 +10,8 @@ A the end of this tutorial, you will have a GraphQL API exposing data from a Pos
 # Requirements
 Install Docker and Docker Compose on your machine if you don't already have it:
 * [Install Docker and Docker Compose on Linux](#install-docker-and-docker-compose-on-linux)
-* [Install Docker on Windows Pro]()
-* [Install Docker on Windows Home]()
+* [Install Docker on Windows Pro](#install-docker-on-windows-pro)
+* [Install Docker on Windows Home](#install-docker-on-windows-home)
 
 ## Install Docker and Docker Compose on Linux
 ### Docker
