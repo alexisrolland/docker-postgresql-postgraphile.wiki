@@ -155,7 +155,7 @@ $ docker network create my-network
 ```
 
 ## Create Configuration File
-Create a text file named .env at the root of the repository using the template below. This file is used by Docker Compose to load configuration parameters into environment variables. Make sure to update the postgres user password for both POSTGRES_PASSWORD and DATABASE_URL parameters..
+Create a text file named `.env` at the root of the repository `/docker-postgresql-postgraphile/.env` using the template below. This file is used by Docker Compose to load configuration parameters into environment variables. Make sure to update the postgres user password for both POSTGRES_PASSWORD and DATABASE_URL parameters..
 ```
 # DB
 # Parameters used by my-db container
