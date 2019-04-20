@@ -7,7 +7,7 @@
 * [Database Docker Image](#database-docker-image)
   * [Create Database Scripts](#create-database-scripts)
   * [Create PostgreSQL Dockerfile](#create-postgresql-dockerfile)
-* [Docker Configuration](#docker-compose-configuration)
+* [Docker Configuration](#docker-configuration)
   * [Create Docker Volume](#create-docker-volume)
   * [Create Docker Network](#create-docker-volume)
   * [Create Configuration File](#create-configuration-file)
