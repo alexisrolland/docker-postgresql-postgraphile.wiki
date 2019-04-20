@@ -1,3 +1,21 @@
+# Table of Content
+* [Introduction](#introduction)
+* [Requirements](#requirements)
+  * [Install Docker and Docker Compose on Linux](#install-docker-and-docker-compose-on-linux)
+  * [Install Docker on Windows Pro](#install-docker-on-windows-pro)
+  * [Install Docker on Windows Home](#install-docker-on-windows-home)
+* [Database Docker Image](#database-docker-image)
+  * [Create Database Scripts](#create-database-scripts)
+  * [Create PostgreSQL Dockerfile](#create-postgresql-dockerfile)
+* [Docker Configuration](#docker-compose-configuration)
+  * [Create Docker Volume](#create-docker-volume)
+  * [Create Docker Network](#create-docker-volume)
+  * [Create Configuration File)(#create-configuration-file)
+  * [Create Docker Compose File](#create-docker-compose-file)
+* [Run Containers](#run-containers)
+* [Tests GraphQL API](#test-graphql-api)
+
+# Introduction
 The objective of this tutorial is to describe step by step how to create a GraphQL API using **Docker**, **PostgreSQL** and **Postgraphile**. It has been developed and tested on:
 * Linux
 * Windows Pro
