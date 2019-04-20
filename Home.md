@@ -280,7 +280,7 @@ $ docker-compose up graphql
 ```
 
 # Test GraphQL API
-Navigate to [http://0.0.0.0:5000/graphiql](http://0.0.0.0:5000/graphiql) to visualize the API **GraphiQL** documentation. From there you can execute queries and mutations such as the examples below. The API endpoint itself is [http://0.0.0.0:5000/graphql](http://0.0.0.0:5000/graphql).
+Navigate to [http:/localhost:5433/graphiql](http:/localhost:5433/graphiql) or [http://<your_docker_ip>:5433/graphiql](http://<your_docker_ip>:5433/graphiql) if your are on Windows Home to visualize the API **GraphiQL** documentation. From there you can execute queries and mutations such as the examples below. The API endpoint itself is `http://localhost:5433/graphql`.
 
 ## Query
 ```
