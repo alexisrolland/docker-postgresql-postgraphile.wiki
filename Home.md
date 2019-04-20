@@ -9,7 +9,7 @@
   * [Create PostgreSQL Dockerfile](#create-postgresql-dockerfile)
 * [Docker Configuration](#docker-configuration)
   * [Create Docker Volume](#create-docker-volume)
-  * [Create Docker Network](#create-docker-volume)
+  * [Create Docker Network](#create-docker-network)
   * [Create Configuration File](#create-configuration-file)
   * [Create Docker Compose File](#create-docker-compose-file)
 * [Run Containers](#run-containers)
