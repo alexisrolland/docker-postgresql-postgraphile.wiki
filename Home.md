@@ -17,8 +17,8 @@
   * [Run All Containers](#run-all-containers)
   * [Tips](#tips)
 * [Tests GraphQL API](#test-graphql-api)
-  *[Query](#query)
-  *[Mutation](#mutation)
+  * [Query](#query)
+  * [Mutation](#mutation)
 
 # Introduction
 The objective of this tutorial is to describe step by step how to create a GraphQL API using **Docker**, **PostgreSQL** and **Postgraphile**. It has been developed and tested on:
