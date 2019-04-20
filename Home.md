@@ -79,7 +79,8 @@ Install Docker Community Edition for Windows from the following the URL: [Docker
 ### Docker Toolbox for Windows
 Install Docker Toolbox for Windows from the following the URL: [Docker Toolbox for Windows](https://docs.docker.com/toolbox/overview).  Just follow the default installation settings. It comes automatically with Docker Compose.
 
-# Create Database Scripts
+# Database Docker Image
+## Create Database Scripts
 The database will contain two tables:
 * `parent_table`
 * `child_table`
@@ -90,12 +91,10 @@ There is a relationship between `parent_table` and `child_table` as one parent r
 
 In the project repository, create the folders and file `/docker-postgresql-postgraphile/db/init/00-database.sql`. It should contain the following script that will create the database when the container starts.
 ```sql
-CREATE DATABASE your_database;
+\connect my_database;
 
-\connect your_database;
-
-CREATE SCHEMA your_schema;
-CREATE TABLE your_schema.parent_table (
+CREATE SCHEMA my_schema;
+CREATE TABLE my_schema.parent_table (
     id SERIAL PRIMARY KEY,
     name TEXT,
     description TEXT,
@@ -103,38 +102,38 @@ CREATE TABLE your_schema.parent_table (
     updated_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-COMMENT ON TABLE your_schema.parent_table IS
+COMMENT ON TABLE my_schema.parent_table IS
 'Provide a description for your parent table.';
 
-CREATE TABLE your_schema.child_table (
+CREATE TABLE my_schema.child_table (
     id SERIAL PRIMARY KEY,
     name TEXT,
     description TEXT,
     created_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    parent_table_id INTEGER NOT NULL REFERENCES your_schema.parent_table(id)
+    parent_table_id INTEGER NOT NULL REFERENCES my_schema.parent_table(id)
 );
 
-COMMENT ON TABLE your_schema.child_table IS
+COMMENT ON TABLE my_schema.child_table IS
 'Provide a description for your child table.';
 ```
 
 Create the file `/docker-postgresql-postgraphile/db/init/01-data.sql`. It will be used to populate the database previously created when the container starts. Note that restarting the container several times will not recreate the database or reinsert the data. It is done only the first time when the database is initialized.
 ```sql
-\connect your_database;
+\connect my_database;
 
-INSERT INTO your_schema.parent_table (name, description) VALUES
+INSERT INTO my_schema.parent_table (name, description) VALUES
 ('Parent name 1', 'Parent description 1'),
 ('Parent name 2', 'Parent description 2'),
 ('Parent name 3', 'Parent description 3');
 
-INSERT INTO your_schema.child_table (name, description, parent_table_id) VALUES
+INSERT INTO my_schema.child_table (name, description, parent_table_id) VALUES
 ('Child name 1', 'Child description 1', 1),
 ('Child name 2', 'Child description 2', 2),
 ('Child name 3', 'Child description 3', 3);
 ```
 
-# Create PostgreSQL Dockerfile
+## Create PostgreSQL Dockerfile
 Create the file `/docker-postgresql-postgraphile/db/Dockerfile`. It contains the instructions to indicate which base Docker image to use and to copy the database initialization scripts inside the container.
 ```dockerfile
 FROM postgres:alpine
