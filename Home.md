@@ -231,7 +231,7 @@ volumes:
 <tr><td><b>image</b></td><td>Name of the image to use to run the container.</td></tr>
 <tr><td><b>build</b></td><td>When a build context is provided, Docker Compose will build a custom image using the Dockerfile located in the context folder.</td></tr>
 <tr><td><b>context</b></td><td>Indicates the folder where to find the Dockerfile to build the image.</td></tr>
-<tr><td><b>volumes</td><td>Mapping between the Docker volume and the PostgreSQL folder in your container, in format <b>docker_volume:container_folder</b>.<br><br>All the files generated in the <b>container_folder</b> will be copied in the <b>docker_volume</b> so that you can preserve and retrieve your data when stopping/restarting the container.</td></tr>
+<tr><td><b>volumes</td><td>Mapping between the Docker volume and the PostgreSQL folder in your container, in format <b>docker_volume:container_folder</b>.<br><br>All the files generated in the <b>container_folder</b> will be copied in the <b>docker_volume</b> so that you can preserve and retrieve your data when stopping/restarting the container.<br><br>The Docker volume is automatically created when running the db container for the first time.</td></tr>
 <tr><td><b>env_file</td><td>Path to the configuration file containing environment variables for the container. See <b>Create Configuration File</b> above.</td></tr>
 <tr><td><b>networks</td><td>Networks are used to group and connect containers as part of a same network.</td></tr>
 <tr><td><b>ports</td><td>Port, mapping between the port of your host machine and the port of your container, in format <b>host_port:container_port</b>.</td></tr>
@@ -267,9 +267,8 @@ $ cd docker-postgresql-postgraphile
 # Stop running containers
 $ docker-compose down
 
-# Delete and recreate volume
+# Delete volume
 $ docker volume rm my-db-volume
-$ docker volume create my-db-volume
 
 # Delete database image to force rebuild
 $ docker rmi my-db
