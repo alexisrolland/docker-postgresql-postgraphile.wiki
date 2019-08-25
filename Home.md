@@ -268,7 +268,7 @@ $ cd docker-postgresql-postgraphile
 $ docker-compose down
 
 # Delete volume
-$ docker volume rm my-db-volume
+$ docker volume rm dockerpostgresqlpostgraphile_db
 
 # Delete database image to force rebuild
 $ docker rmi my-db
