@@ -7,6 +7,8 @@
 * [Database Docker Image](#database-docker-image)
   * [Create Database Scripts](#create-database-scripts)
   * [Create PostgreSQL Dockerfile](#create-postgresql-dockerfile)
+* [PostGraphile Docker Image](#postgraphile-docker-image)
+  * [Create PostGraphile Dockerfile](#create-postgraphile-dockerfile)
 * [Docker Configuration](#docker-configuration)
   * [Create Docker Volume](#create-docker-volume)
   * [Create Docker Network](#create-docker-network)
@@ -145,20 +147,21 @@ FROM postgres:alpine
 COPY ./init/ /docker-entrypoint-initdb.d/
 ```
 
+# PostGraphile Docker Image
+## Create PostGraphile Dockerfile
+Create the file `/docker-postgresql-postgraphile/graphql/Dockerfile`. It contains the instructions to create a custom Docker image for PostGraphile. The image includes a very useful plugin for advanced filtering in GraphQL ([postgraphile-plugin-connection-filter](https://github.com/graphile-contrib/postgraphile-plugin-connection-filter)).
+```dockerfile
+FROM node:alpine
+LABEL description="Instant high-performance GraphQL API for your PostgreSQL database https://github.com/graphile/postgraphile"
+
+RUN npm install -g postgraphile
+RUN npm install -g postgraphile-plugin-connection-filter
+
+EXPOSE 5000
+ENTRYPOINT ["postgraphile", "-n", "0.0.0.0"]
+```
+
 # Docker Configuration
-## Create Docker Volume
-Due to Docker compatibility issues on Windows machines, I recommend to manually create a Docker volume instead of directly mounting external folders in your Docker containers. This volume will be used to persist the data stored in the PostgreSQL database. Execute the following command.
-
-```
-$ docker volume create my-db-volume
-```
-
-## Create Docker Network
-This custom network is used to connect the different containers between each others.
-```
-$ docker network create my-network
-```
-
 ## Create Configuration File
 Create a text file named `.env` at the root of the repository `/docker-postgresql-postgraphile/.env` using the template below. This file is used by Docker Compose to load configuration parameters into environment variables. Make sure to update the postgres user password for both POSTGRES_PASSWORD and DATABASE_URL parameters..
 ```
@@ -176,9 +179,8 @@ DATABASE_URL=postgres://postgres:change_me@db:5432/my_database
 ## Create Docker Compose File
 Finally create the file `/docker-postgresql-postgraphile/docker-compose.yml`. It contains the configuration to use when starting the containers with Docker Compose.
 ```yml
-version: '3'
+version: '3.1'
 services:
-
   db:
     container_name: my-db
     restart: always
@@ -186,7 +188,7 @@ services:
     build:
       context: ./db
     volumes:
-      - my-db-volume:/var/lib/postgresql/data
+      - db:/var/lib/postgresql/data
     env_file:
         - ./.env
     networks:
@@ -197,7 +199,9 @@ services:
   graphql:
     container_name: my-graphql
     restart: always
-    image: graphile/postgraphile
+    image: my-graphql
+    build:
+      context: ./graphql
     env_file:
       - ./.env
     depends_on:
@@ -206,16 +210,19 @@ services:
       - default
     ports:
       - 5433:5433
-    command: ["postgraphile", "--connection", "${DATABASE_URL}", "--port", "5433", "--schema", "my_schema"]
+    command: [
+      "postgraphile",
+      "--connection", "${DATABASE_URL}",
+      "--port", "5433",
+      "--schema", "my_schema",
+      "--append-plugins", "postgraphile-plugin-connection-filter"
+    ]
 
 networks:
-  default:
-    external:
-      name: my-network
+    network:
 
 volumes:
-  my-db-volume:
-    external: true
+    db:
 ```
 
 ### Parameters description
