@@ -10,8 +10,6 @@
 * [PostGraphile Docker Image](#postgraphile-docker-image)
   * [Create PostGraphile Dockerfile](#create-postgraphile-dockerfile)
 * [Docker Configuration](#docker-configuration)
-  * [Create Docker Volume](#create-docker-volume)
-  * [Create Docker Network](#create-docker-network)
   * [Create Configuration File](#create-configuration-file)
   * [Create Docker Compose File](#create-docker-compose-file)
 * [Run Containers](#run-containers)
