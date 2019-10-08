@@ -216,9 +216,6 @@ services:
       "--append-plugins", "postgraphile-plugin-connection-filter"
     ]
 
-networks:
-    network:
-
 volumes:
     db:
 ```
