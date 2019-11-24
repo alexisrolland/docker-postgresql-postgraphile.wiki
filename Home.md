@@ -152,7 +152,7 @@ Create the file `/docker-postgresql-postgraphile/graphql/Dockerfile`. It contain
 FROM node:alpine
 LABEL description="Instant high-performance GraphQL API for your PostgreSQL database https://github.com/graphile/postgraphile"
 
-RUN npm install -g postgraphile
+RUN npm install -g postgraphile@4.4.4
 RUN npm install -g postgraphile-plugin-connection-filter
 
 EXPOSE 5000
